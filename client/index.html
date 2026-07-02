@@ -2,7 +2,14 @@
 <html lang="en">
   <head>
     <script>
-      (function(){var t=localStorage.getItem('sf_ui_theme');if(t==='slate')document.documentElement.classList.add('theme-slate');else if(t==='light')document.documentElement.classList.add('theme-light');})();
+      (function(){
+        var C={
+          slate:'.bg-ink-950{background-color:#0D1117!important}.bg-ink-900{background-color:#161B22!important}.bg-ink-800{background-color:#21262D!important}.bg-ink-700{background-color:#30363D!important}.bg-ink-600{background-color:#444C56!important}.bg-paper{background-color:#F0F6FF!important}.border-ink-800{border-color:#21262D!important}.border-ink-700{border-color:#30363D!important}.border-ink-600{border-color:#444C56!important}.text-ink-400{color:#8B949E!important}.text-ink-300{color:#B0BAC4!important}',
+          light:'.bg-ink-950{background-color:#F6F3EC!important}.bg-ink-900{background-color:#EBE6DC!important}.bg-ink-800{background-color:#DAD4C8!important}.bg-ink-700{background-color:#BCB5A8!important}.bg-ink-600{background-color:#948D80!important}.bg-paper{background-color:#FFFFFF!important}.border-ink-800{border-color:#DAD4C8!important}.border-ink-700{border-color:#BCB5A8!important}.border-ink-600{border-color:#948D80!important}.text-white{color:#15140F!important}.text-ink-400{color:#5A554B!important}.text-ink-300{color:#423E37!important}'
+        };
+        var t=localStorage.getItem('sf_ui_theme');
+        if(C[t]){var s=document.createElement('style');s.id='sf-theme';s.textContent=C[t];document.head.appendChild(s);}
+      })();
     </script>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />

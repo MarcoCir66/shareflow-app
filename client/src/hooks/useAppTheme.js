@@ -1,25 +1,84 @@
 import { useState, useEffect } from 'react'
 
-const THEMES = ['dark', 'slate', 'light']
 const STORAGE_KEY = 'sf_ui_theme'
-const CLASS_MAP = { dark: '', slate: 'theme-slate', light: 'theme-light' }
 
-function applyTheme(theme) {
-  const root = document.documentElement
-  root.classList.remove('theme-slate', 'theme-light')
-  if (CLASS_MAP[theme]) root.classList.add(CLASS_MAP[theme])
+// CSS overrides injected at runtime — bypasses Tailwind/PostCSS build pipeline.
+// Dark Warm is the Tailwind default: no overrides needed.
+const THEME_CSS = {
+  dark: '',
+
+  slate: [
+    '.bg-ink-950{background-color:#0D1117!important}',
+    '.bg-ink-900{background-color:#161B22!important}',
+    '.bg-ink-800{background-color:#21262D!important}',
+    '.bg-ink-700{background-color:#30363D!important}',
+    '.bg-ink-600{background-color:#444C56!important}',
+    '.bg-ink-400{background-color:#2A3340!important}',
+    '.bg-ink-50{background-color:#F0F6FF!important}',
+    '.bg-paper{background-color:#F0F6FF!important}',
+    '.border-ink-800{border-color:#21262D!important}',
+    '.border-ink-700{border-color:#30363D!important}',
+    '.border-ink-700\\/50{border-color:rgba(48,54,61,.5)!important}',
+    '.border-ink-600{border-color:#444C56!important}',
+    '.border-ink-400{border-color:#363D45!important}',
+    '.border-ink-300{border-color:#48535F!important}',
+    '.border-ink-200{border-color:#C9D1D9!important}',
+    '.border-ink-100{border-color:#DCE3EA!important}',
+    '.text-ink-200{color:#C9D1D9!important}',
+    '.text-ink-300{color:#B0BAC4!important}',
+    '.text-ink-400{color:#8B949E!important}',
+    '.text-ink-500{color:#647078!important}',
+  ].join(''),
+
+  light: [
+    '.bg-ink-950{background-color:#F6F3EC!important}',
+    '.bg-ink-900{background-color:#EBE6DC!important}',
+    '.bg-ink-800{background-color:#DAD4C8!important}',
+    '.bg-ink-700{background-color:#BCB5A8!important}',
+    '.bg-ink-600{background-color:#948D80!important}',
+    '.bg-ink-400{background-color:#EBE6DC!important}',
+    '.bg-ink-200{background-color:#F0EDE6!important}',
+    '.bg-ink-50{background-color:#15140F!important}',
+    '.bg-paper{background-color:#FFFFFF!important}',
+    '.border-ink-800{border-color:#DAD4C8!important}',
+    '.border-ink-700{border-color:#BCB5A8!important}',
+    '.border-ink-700\\/50{border-color:rgba(188,181,168,.5)!important}',
+    '.border-ink-600{border-color:#948D80!important}',
+    '.border-ink-400{border-color:#BCB5A8!important}',
+    '.border-ink-300{border-color:#DAD4C8!important}',
+    '.border-ink-200{border-color:#EBE6DC!important}',
+    '.border-ink-100{border-color:#F6F3EC!important}',
+    '.text-white{color:#15140F!important}',
+    '.text-ink-200{color:#2E2B25!important}',
+    '.text-ink-300{color:#423E37!important}',
+    '.text-ink-400{color:#5A554B!important}',
+    '.text-ink-500{color:#6E685D!important}',
+    '.text-ink-600{color:#5A554B!important}',
+    '.text-ink-700{color:#423E37!important}',
+    '.text-ink-800{color:#2E2B25!important}',
+    '.text-ink-900{color:#211F1A!important}',
+    '.text-ink-950{color:#15140F!important}',
+  ].join(''),
+}
+
+export function applyTheme(themeName) {
+  let el = document.getElementById('sf-theme')
+  if (!el) {
+    el = document.createElement('style')
+    el.id = 'sf-theme'
+    document.head.appendChild(el)
+  }
+  el.textContent = THEME_CSS[themeName] ?? ''
+  localStorage.setItem(STORAGE_KEY, themeName)
 }
 
 export function useAppTheme() {
-  const [theme, setTheme] = useState(() => {
+  const [theme, setThemeState] = useState(() => {
     const saved = localStorage.getItem(STORAGE_KEY)
-    return THEMES.includes(saved) ? saved : 'dark'
+    return saved in THEME_CSS ? saved : 'dark'
   })
 
-  useEffect(() => {
-    applyTheme(theme)
-    localStorage.setItem(STORAGE_KEY, theme)
-  }, [theme])
+  useEffect(() => { applyTheme(theme) }, [theme])
 
-  return { theme, setTheme, themes: THEMES }
+  return { theme, setTheme: setThemeState, themes: Object.keys(THEME_CSS) }
 }

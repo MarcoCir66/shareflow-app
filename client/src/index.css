@@ -2,57 +2,6 @@
 @tailwind components;
 @tailwind utilities;
 
-/* ── UI Palette: Dark Warm (default) ─────────────────── */
-:root {
-  --white:   255 255 255;
-  --paper:   251 249 244;
-  --ink-950: 21  20  15;
-  --ink-900: 33  31  26;
-  --ink-800: 46  43  37;
-  --ink-700: 66  62  55;
-  --ink-600: 90  85  75;
-  --ink-500: 110 104 93;
-  --ink-400: 148 141 128;
-  --ink-300: 188 181 168;
-  --ink-200: 218 212 200;
-  --ink-100: 235 230 220;
-  --ink-50:  246 243 236;
-}
-
-/* ── UI Palette: Dark Slate (cool blue-gray) ─────────── */
-:root.theme-slate {
-  --white:   255 255 255;
-  --paper:   240 246 252;
-  --ink-950: 13  17  23;
-  --ink-900: 22  27  34;
-  --ink-800: 33  38  45;
-  --ink-700: 48  54  61;
-  --ink-600: 68  76  86;
-  --ink-500: 100 110 120;
-  --ink-400: 139 148 158;
-  --ink-300: 176 186 196;
-  --ink-200: 201 209 217;
-  --ink-100: 220 227 234;
-  --ink-50:  240 246 252;
-}
-
-/* ── UI Palette: Light ───────────────────────────────── */
-:root.theme-light {
-  --white:   21  20  15;
-  --paper:   255 255 255;
-  --ink-950: 246 243 236;
-  --ink-900: 235 230 220;
-  --ink-800: 218 212 200;
-  --ink-700: 188 181 168;
-  --ink-600: 148 141 128;
-  --ink-500: 110 104 93;
-  --ink-400: 90  85  75;
-  --ink-300: 66  62  55;
-  --ink-200: 46  43  37;
-  --ink-100: 33  31  26;
-  --ink-50:  21  20  15;
-}
-
 * { box-sizing: border-box; }
 body { margin: 0; font-family: 'Hanken Grotesk', system-ui, sans-serif; background-color: #FBF9F4; }
 
