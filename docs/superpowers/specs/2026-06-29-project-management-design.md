@@ -166,7 +166,7 @@ Aggiunge (quando progetto aperto):
 
 ### `ConfiguratorContext.jsx`
 
-Espone `currentProjectId` (passato come prop dal `App.jsx` via context o prop drilling diretto). Necessario a `DeployModal` per aggiornare il progetto dopo deploy.
+Nessuna modifica strutturale. `activeProjectId` rimane in `App.jsx` e viene passato come prop direttamente a `DeployModal` e `Navbar`. Nessun context aggiuntivo.
 
 ### `configuratorReducer.js`
 
