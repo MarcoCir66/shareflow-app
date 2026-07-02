@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next'
 import { isMsalConfigured } from '../../auth/msalInstance.js'
 import AuthSection from './AuthSection.jsx'
 import LanguageSwitcher from './LanguageSwitcher.jsx'
+import ThemeSwitcher from './ThemeSwitcher.jsx'
 
 function openPreview() {
   window.open('/?mode=preview', 'shareflow-preview')
@@ -46,6 +47,7 @@ export default function Navbar({ projectName, saving, onSave, onGoToDashboard, o
             {t('navbar.tenant')}
           </span>
         )}
+        <ThemeSwitcher />
         <LanguageSwitcher />
         {onGuideClick && (
           <button
