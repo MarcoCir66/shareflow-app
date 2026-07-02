@@ -5,6 +5,7 @@ import { useProjects } from '../../hooks/useProjects.js'
 import { fetchProject } from '../../lib/projectsApi.js'
 import ProjectCard from './ProjectCard.jsx'
 import ProjectFormModal from './ProjectFormModal.jsx'
+import ThemeSwitcher from '../layout/ThemeSwitcher.jsx'
 
 export default function ProjectDashboard({ onOpen }) {
   const { projects, loading, error, createProject, updateProject, deleteProject } = useProjects()
@@ -41,6 +42,7 @@ export default function ProjectDashboard({ onOpen }) {
       <header className="fixed top-0 left-0 right-0 z-50 h-14 bg-ink-950 flex items-center px-6 border-b border-ink-800 gap-3">
         <img src="/favicon.svg" alt="" className="w-8 h-8" />
         <span className="text-white font-semibold text-sm tracking-wide">ShareFlow</span>
+        <div className="ml-auto"><ThemeSwitcher /></div>
       </header>
 
       <main className="pt-14 max-w-5xl mx-auto px-6 py-10">
