@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { ArrowLeft } from 'lucide-react'
+import { X } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { useConfigurator } from '../../hooks/useConfigurator.js'
 import { getAnalyticsData, PERIODS } from '../../data/analyticsMockData.js'
@@ -26,10 +26,10 @@ export default function AnalyticsView({ onClose }) {
         <div className="flex items-center justify-between mb-4">
           <button
             onClick={onClose}
-            className="flex items-center gap-2 text-ink-400 hover:text-ink-950 text-sm"
+            className="flex items-center gap-1 text-ink-400 hover:text-white text-sm transition-colors"
           >
-            <ArrowLeft size={16} />
-            {t('analytics.backToEditor')}
+            <X size={16} />
+            {t('analytics.close')}
           </button>
         </div>
 

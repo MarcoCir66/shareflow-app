@@ -307,6 +307,7 @@
   },
   "analytics": {
     "backToEditor": "Retour à l'éditeur",
+    "close": "Fermer Analytics",
     "tabOverview": "Overview",
     "tabSites": "Sites",
     "tabContent": "Contenus",
