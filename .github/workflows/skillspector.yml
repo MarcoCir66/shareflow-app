@@ -1,0 +1,24 @@
+name: SkillSpector scan
+
+on:
+  workflow_dispatch:
+    inputs:
+      target:
+        description: "Path, URL, or zip to scan (defaults to repo root)"
+        required: false
+        default: "."
+
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v3
+
+      - name: Install SkillSpector
+        run: uv tool install git+https://github.com/NVIDIA/skillspector.git
+
+      - name: Run scan
+        run: skillspector scan "${{ github.event.inputs.target }}" --no-llm
